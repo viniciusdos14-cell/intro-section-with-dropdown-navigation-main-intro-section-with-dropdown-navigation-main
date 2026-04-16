@@ -1,0 +1,235 @@
+:root {
+  --almost-white: hsl(0, 0%, 98%);
+  --medium-gray: hsl(0, 0%, 41%);
+  --almost-black: hsl(0, 0%, 8%);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Epilogue', sans-serif; /* Certifique-se de importar ou usar uma similar */
+}
+
+body {
+  background-color: var(--almost-white);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 25px 40px;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+}
+
+.nav-links a, .dropdown-btn {
+  text-decoration: none;
+  color: var(--medium-gray);
+  font-weight: 500;
+  transition: color 0.3s;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.nav-links a:hover, .dropdown-btn:hover {
+  color: var(--almost-black);
+}
+
+.nav-right {
+  display: flex;
+  gap: 30px;
+}
+
+.btn-login {
+  background: none;
+  border: none;
+  color: var(--medium-gray);
+  cursor: pointer;
+}
+
+.btn-register {
+  padding: 10px 20px;
+  border: 2px solid var(--medium-gray);
+  border-radius: 15px;
+  background: none;
+  color: var(--medium-gray);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-register:hover {
+  border-color: var(--almost-black);
+  color: var(--almost-black);
+}
+
+/* DROPDOWNS */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 30px;
+  right: 0;
+  background: white;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+  padding: 20px;
+  border-radius: 10px;
+  min-width: 150px;
+  z-index: 10;
+}
+
+.dropdown-content a {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.dropdown.active .dropdown-content {
+  display: block;
+}
+
+.dropdown.active .dropdown-btn img {
+  transform: rotate(180deg);
+}
+
+/* HERO SECTION */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+  align-items: center;
+  gap: 50px;
+}
+
+.hero-content h1 {
+  font-size: 80px;
+  line-height: 1;
+  color: var(--almost-black);
+  margin-bottom: 40px;
+}
+
+.hero-content p {
+  color: var(--medium-gray);
+  line-height: 1.6;
+  font-size: 18px;
+  max-width: 450px;
+  margin-bottom: 50px;
+}
+
+.btn-main {
+  padding: 15px 30px;
+  background-color: var(--almost-black);
+  color: white;
+  border: none;
+  border-radius: 15px;
+  font-weight: 700;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: 1px solid var(--almost-black);
+}
+
+.btn-main:hover {
+  background-color: transparent;
+  color: var(--almost-black);
+}
+
+.client-logos {
+  display: flex;
+  gap: 40px;
+  margin-top: 80px;
+  align-items: center;
+}
+
+.hero-image img {
+  width: 100%;
+  max-height: 600px;
+  object-fit: contain;
+}
+
+/* MOBILE RESPONSIVITY */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+@media (max-width: 768px) {
+  .navbar { padding: 20px; }
+  .menu-toggle { display: block; }
+
+  .nav-left .logo { z-index: 1001; }
+  
+  .nav-links, .nav-right {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    height: 100vh;
+    background: white;
+    flex-direction: column;
+    width: 65%;
+    padding: 100px 30px;
+    transition: 0.3s ease;
+    z-index: 1000;
+  }
+
+  .nav-links { gap: 20px; }
+  .nav-right { top: 450px; height: auto; right: -100%; width: 65%; padding-top: 0; }
+
+  .navbar.active .nav-links, .navbar.active .nav-right {
+    right: 0;
+  }
+
+  .overlay.active {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 999;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    margin-top: 0;
+  }
+
+  .hero-image { grid-row: 1; }
+  .hero-content h1 { font-size: 36px; margin-top: 20px; }
+  .hero-content p { margin: 20px auto; }
+  .desktop-only { display: none; }
+  
+  .client-logos {
+    justify-content: center;
+    gap: 20px;
+    margin-top: 40px;
+  }
+  
+  .client-logos img { scale: 0.8; }
+}
